@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Tabs with Tailwind</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* این استایل کوچک برای حفظ عملکرد کلاس‌های جاوا اسکریپت توست */
+        .tab.active {
+            background-color: white !important;
+            color: #222 !important;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex justify-center items-center bg-gradient-to-b from-[#b95cb6] to-[#673b73] p-4">
+
+    <section class="tabs-section w-full max-w-[900px]">
+
+        <div class="tabs flex gap-2 items-end md:ml-[30px] flex-wrap md:flex-nowrap">
+            <button
+                class="tab active w-full md:w-[160px] h-[60px] border-2 border-b-0 border-[#222] rounded-t-[18px] cursor-pointer text-lg font-bold transition-all duration-300 hover:-translate-y-[5px] bg-[#d86f94] text-white"
+                id="work">WORK STUFF</button>
+            <button
+                class="tab w-full md:w-[160px] h-[60px] border-2 border-b-0 border-[#222] rounded-t-[18px] cursor-pointer text-lg font-bold transition-all duration-300 hover:-translate-y-[5px] bg-[#f2949f] text-white"
+                id="food">FOOD</button>
+            <button
+                class="tab w-full md:w-[160px] h-[60px] border-2 border-b-0 border-[#222] rounded-t-[18px] cursor-pointer text-lg font-bold transition-all duration-300 hover:-translate-y-[5px] bg-[#f3c5b2] text-white"
+                id="baking">BAKING</button>
+            <button
+                class="tab w-full md:w-[160px] h-[60px] border-2 border-b-0 border-[#222] rounded-t-[18px] cursor-pointer text-lg font-bold transition-all duration-300 hover:-translate-y-[5px] bg-[#8ed8df] text-white"
+                id="cat">CAT</button>
+        </div>
+
+        <div
+            class="content-box relative bg-[#f7f4f4] border-[3px] border-[#222] rounded-b-[22px] rounded-tr-[22px] -mt-[3px] p-8 min-h-[320px] shadow-[8px_8px_0_#222,0_15px_30px_rgba(0,0,0,0.18)]">
+
+            <div
+                class="absolute top-3 left-3 right-3 bottom-3 border-2 border-dashed border-[#d9d9d9] rounded-[12px] pointer-events-none">
+            </div>
+
+            <div class="tab-content active work relative z-10">
+                <h2 class="inline-block text-[30px] text-[#333] mb-5 pb-2 border-b-4 border-[#d86f94]">WORK STUFF</h2>
+                <p class="text-lg text-[#555] leading-loose text-justify">Productize. Optics accountable talk. Thought
+                    shower. High performance keywords market-facing drink from the firehose, or you better eat a reality
+                    sandwich before you walk back in that boardroom, but accountable talk knowledge process outsourcing.What's our go to market strategy? cross functional teams enable out of the box brainstorming nor
+                    zeitgeist viral engagement. Deep dive. Organic growth quick sync, feed the algorithm.</p>
+            </div>
+
+            <div class="tab-content hidden food relative z-10">
+                <h2 class="inline-block text-[30px] text-[#333] mb-5 pb-2 border-b-4 border-[#d86f94]">FOOD</h2>
+                <p class="text-lg text-[#555] leading-loose text-justify">I love cheese, especially the big cheese
+                    gouda. Monterey jack red leicester roquefort cheese and wine fromage frais smelly cheese melted
+                    cheese dolcelatte. Fromage smelly cheese manchego paneer cheese and wine danish fontina macaroni
+                    cheese red leicester.Stilton fondue queso emmental when the cheese comes out everybody's happy croque monsieur queso
+                    paneer. Say cheese pecorino swiss boursin halloumi cottage cheese taleggio boursin.</p>
+            </div>
+
+            <div class="tab-content hidden baking relative z-10">
+                <h2 class="inline-block text-[30px] text-[#333] mb-5 pb-2 border-b-4 border-[#d86f94]">BAKING</h2>
+                <p class="text-lg text-[#555] leading-loose text-justify">Cupcake ipsum dolor sit amet jujubes tart.
+                    Tiramisu icing gingerbread halvah cake. Marzipan cake soufflé cookie brownie ice cream cupcake.
+                    Dragée croissant bonbon ice cream oat cake jelly cookie. Wafer candy dessert jelly jelly-o.Oat cake donut powder pastry wafer brownie cupcake caramels bear claw. Bonbon caramels oat cake cake
+                    shortbread. Cake cheesecake candy icing bear claw marshmallow icing jelly. Halvah biscuit pudding
+                    danish cookie bonbon gummies.</p>
+            </div>
+
+            <div class="tab-content hidden cat relative z-10">
+                <h2 class="inline-block text-[30px] text-[#333] mb-5 pb-2 border-b-4 border-[#d86f94]">CAT</h2>
+                <p class="text-lg text-[#555] leading-loose text-justify">Miaow then turn around and show you my bum
+                    flee in terror at cucumber discovered on floor. Terrorize the hundred-and-twenty-pound rottweiler
+                    and steal his bed, not sorry sleep on dog bed, force dog to sleep on floor and grab pompom in mouth
+                    and put in water dish cats are fats i like to pets them they like to meow back present belly,
+                    scratch hand when stroked.Bleghbleghvomit my furball really tie the room together love asdflkjaertvlkjasntvkjn (sits on
+                    keyboard) but bawl under human beds.</p>
+            </div>
+        </div>
+
+    </section>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const contents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach((val, i) => {
+            val.addEventListener('click', () => {
+                
+                tabs.forEach((tab, index) => {
+                    if (i === index) {
+                        tab.classList.add('active');
+                    }
+                    else {
+                        tab.classList.remove('active');
+                    }
+                });
+
+                contents.forEach((content, index) => {
+                    if (i === index) {
+                        content.classList.add('active');
+                        content.classList.remove('hidden');
+                    } else {
+                        content.classList.add('hidden');
+                        content.classList.remove('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
